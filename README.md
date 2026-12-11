@@ -10,6 +10,24 @@
 - "오븐 없이 만들 수 있는 고단백 반찬 3개 추천해줘."
 - "나트륨 기준을 모르겠어. 권장 기준에 맞는 한 끼 알려줘."
 
+## 로컬에서 실행
+
+```
+pip install -r requirements.txt
+python build_docs.py          # docs/recipe_steps.md 다시 만들기 (CSV를 바꿨을 때만)
+streamlit run app.py
+```
+
+API 키는 `.streamlit/secrets.toml`에 아래 이름으로 넣습니다. 이 파일은 `.gitignore`에 들어 있어 저장소에 올라가지 않습니다. 키 값은 코드 · 문서 · 채팅에 적지 않습니다.
+
+```
+GEMINI_API_KEY = "여기에 본인 키"
+GEMINI_MODEL = "gemini-3.5-flash"     # 선택: 모델 이름 (없으면 agent.py의 DEFAULT_MODEL)
+# APP_PASSWORD = "..."                 # 선택: 접속 비밀번호
+```
+
+테스트: `python -m pytest tests -q` (실제 API를 부르지 않고 가짜 LLM으로 확인)
+
 ## 문서
 
 - [문제정의.md](문제정의.md) — 문제 정의 7가지
